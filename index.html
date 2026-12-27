@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7657d5">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<title>LUMIKO – Kids Stories & Cartoons</title>
+<style>
+:root{--purple:#7657d5;--pink:#ff8eb5;--ink:#292344;--cream:#fff9f1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Nastaliq Urdu",sans-serif;background:linear-gradient(160deg,#f4edff,#fff7f2);color:var(--ink)}
+header{padding:22px 18px 18px;background:linear-gradient(125deg,#7657d5,#a78bfa);color:white;border-radius:0 0 28px 28px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:27px;font-weight:900;letter-spacing:1px}.tag{font-size:12px;opacity:.9}
+.lang{border:0;border-radius:18px;padding:9px 12px;background:#ffffff30;color:white;font-weight:700}
+.hero{display:flex;align-items:center;gap:12px;margin-top:20px}.dragon{font-size:76px;filter:drop-shadow(0 5px 4px #4c328866)}.hero h1{font-size:22px;line-height:1.25;margin:0 0 6px}.hero p{margin:0;font-size:13px;opacity:.95}
+main{padding:18px;max-width:760px;margin:auto}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}.sectionhead h2{font-size:18px;margin:0}.pill{background:#efe8ff;color:#6548c4;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:white;border-radius:20px;padding:14px;box-shadow:0 6px 20px #55418a12;border:1px solid #f0eafb}.cover{height:90px;border-radius:15px;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,#ffe2ee,#eee4ff)}.card h3{font-size:15px;margin:10px 0 4px}.card p{font-size:12px;color:#716b82;margin:0 0 12px}.actions{display:flex;gap:7px}.btn{border:0;border-radius:14px;padding:9px 11px;font-weight:750;font-size:12px;background:var(--purple);color:white}.btn.secondary{background:#f3efff;color:#6449bd}.wide{width:100%;margin-top:10px}.notice{background:#fff1d8;border:1px solid #ffe2a8;border-radius:16px;padding:12px;font-size:12px;line-height:1.5;margin-top:18px}
+nav{position:sticky;bottom:0;background:#ffffffed;backdrop-filter:blur(10px);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #eee8f5}
+nav button{border:0;background:none;color:#776f89;font-size:11px;font-weight:700}nav span{display:block;font-size:20px;margin-bottom:2px}
+#reader{display:none;position:fixed;inset:0;background:#fffaf5;z-index:5;padding:22px;overflow:auto}#reader .close{float:right;border:0;background:#eee7ff;border-radius:12px;padding:8px 12px}#storyText{font-size:19px;line-height:2.1;white-space:pre-line;margin-top:28px}
+footer{text-align:center;color:#918aa1;font-size:11px;padding:16px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="brand">✨ LUMIKO</div><div class="tag">Kids Stories & Cartoons · Luminous Studio</div><div class="tag">Created by Talha Naik</div></div><button class="lang" id="langBtn">اردو / EN</button></div>
+ <div class="hero"><div class="dragon">🐉</div><div><h1 id="welcome">کہانیوں کی جادوئی دنیا!</h1><p id="sub">پڑھو، سنو اور نئے خواب دیکھو۔</p></div></div>
+</header>
+<main>
+ <div class="sectionhead"><h2 id="featured">🌟 آج کی کہانیاں</h2><span class="pill">FREE</span></div>
+ <div class="grid" id="stories"></div>
+ <div class="sectionhead"><h2 id="audioTitle">🎧 آڈیو کہانیاں</h2><span class="pill">Listen</span></div>
+ <div class="card"><b id="audioDesc">کہانی منتخب کریں اور سننے کے لیے آڈیو بٹن دبائیں۔</b><button class="btn wide" id="stopBtn">⏹ آڈیو بند کریں</button></div>
+ <div class="notice" id="safety">🔒 بچوں کی حفاظت: اس ابتدائی نمونے میں کوئی اشتہار، ادائیگی یا بیرونی لنک شامل نہیں۔ اصل ریلیز میں والدین کی نگرانی اور محفوظ اشتہارات شامل کیے جائیں گے۔</div>
+</main>
+<div id="reader"><button class="close" onclick="closeReader()">✕</button><h2 id="readerTitle"></h2><div id="storyText" dir="auto"></div><button class="btn" id="readAloud">🔊 سنیں / Listen</button></div>
+<nav><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span><i id="homeNav">Home</i></button><button onclick="document.querySelector('#audioTitle').scrollIntoView({behavior:'smooth'})"><span>🎧</span><i id="audioNav">Audio</i></button><button onclick="alert(currentUrdu?'مزید کہانیاں جلد آرہی ہیں!':'More stories coming soon!')"><span>📚</span><i id="libraryNav">Library</i></button><button onclick="alert('LUMIKO · Luminous Studio')"><span>🐉</span><i id="profileNav">About</i></button></nav>
+<section id="aboutSection" style="max-width:760px;margin:0 auto 18px;padding:0 18px">
+    <div class="card"><h3 style="margin:0 0 8px">🐉 About LUMIKO</h3>
+    <p style="margin:0;line-height:1.7">A magical bilingual story world for children.</p>
+    <p style="margin:8px 0 0"><b>Creator:</b> Talha Naik<br><b>Publisher:</b> Luminous Studio</p></div></section>
+    <footer>© LUMIKO · Luminous Studio · Created by Talha Naik</footer>
+<script>
+const data=[
+ {emoji:"🦋",ur:"ننھی تتلی کا خواب",en:"The Little Butterfly's Dream",u:"ایک ننھی تتلی رنگ برنگے پھول دیکھنا چاہتی تھی۔ اس نے ہمت نہ ہاری، اپنے پر کھولے اور آہستہ آہستہ اڑنا سیکھ لیا۔ اسے سمجھ آگیا کہ کوشش کرنے سے خواب پورے ہوتے ہیں۔",e:"A little butterfly wanted to see the colorful flowers. She kept trying, opened her wings, and slowly learned to fly. She discovered that practice and courage help dreams come true."},
+ {emoji:"🌙",ur:"چاند کا دوست",en:"The Moon's Friend",u:"ایک بچہ ہر رات چاند کو دیکھ کر مسکراتا تھا۔ ایک رات اس نے اپنے دوست کے ساتھ آسمان کے ستارے گنے۔ دونوں نے وعدہ کیا کہ ہمیشہ ایک دوسرے کی مدد کریں گے۔",e:"A child smiled at the moon every night. One evening, he counted the stars with a friend. They promised to always help one another."},
+ {emoji:"🦁",ur:"شیر اور ننھا خرگوش",en:"The Lion and the Little Rabbit",u:"جنگل میں ایک شیر راستہ بھول گیا۔ ننھے خرگوش نے اسے پانی اور گھر جانے کا راستہ دکھایا۔ شیر نے شکریہ ادا کیا اور سیکھا کہ مدد کرنے کے لیے بڑا ہونا ضروری نہیں۔",e:"A lion lost his way in the forest. A little rabbit showed him water and the path home. The lion learned that you do not have to be big to help someone."},
+ {emoji:"🚀",ur:"علی کا خلائی سفر",en:"Ali's Space Trip",u:"علی نے کتابوں سے سیاروں کے بارے میں پڑھا۔ اس نے ایک کاغذی راکٹ بنایا اور اپنے کمرے میں تصور کی دنیا کا سفر کیا۔ اس نے فیصلہ کیا کہ وہ خوب محنت سے سائنس پڑھے گا۔",e:"Ali read books about planets. He made a paper rocket and traveled through an imaginary universe in his room. He decided to study science and work hard."}
+];
+let currentUrdu=true, selected=0;
+function render(){document.getElementById('stories').innerHTML=data.map((s,i)=>`<article class="card"><div class="cover">${s.emoji}</div><h3>${currentUrdu?s.ur:s.en}</h3><p>${currentUrdu?'مختصر سبق آموز کہانی':'A short story with a lesson'}</p><div class="actions"><button class="btn" onclick="openStory(${i})">${currentUrdu?'پڑھیں':'Read'}</button><button class="btn secondary" onclick="speakStory(${i})">🔊</button></div></article>`).join('');document.documentElement.lang=currentUrdu?'ur':'en';document.getElementById('welcome').textContent=currentUrdu?'کہانیوں کی جادوئی دنیا!':'A Magical World of Stories!';document.getElementById('sub').textContent=currentUrdu?'پڑھو، سنو اور نئے خواب دیکھو۔':'Read, listen, and dream big.';document.getElementById('featured').textContent=currentUrdu?'🌟 آج کی کہانیاں':'🌟 Featured Stories';document.getElementById('audioTitle').textContent=currentUrdu?'🎧 آڈیو کہانیاں':'🎧 Audio Stories';document.getElementById('audioDesc').textContent=currentUrdu?'کہانی منتخب کریں اور سننے کے لیے آڈیو بٹن دبائیں۔':'Choose a story and tap the audio button to listen.';document.getElementById('stopBtn').textContent=currentUrdu?'⏹ آڈیو بند کریں':'⏹ Stop audio';document.getElementById('safety').textContent=currentUrdu?'🔒 بچوں کی حفاظت: اس ابتدائی نمونے میں کوئی اشتہار، ادائیگی یا بیرونی لنک شامل نہیں۔ اصل ریلیز میں والدین کی نگرانی اور محفوظ اشتہارات شامل کیے جائیں گے.':'🔒 Child safety: This prototype has no ads, payments, or external links. A full release will need parental controls and child-safe advertising.';document.getElementById('homeNav').textContent=currentUrdu?'گھر':'Home';document.getElementById('audioNav').textContent=currentUrdu?'آڈیو':'Audio';document.getElementById('libraryNav').textContent=currentUrdu?'لائبریری':'Library';document.getElementById('profileNav').textContent=currentUrdu?'تعارف':'About';}
+function openStory(i){selected=i;document.getElementById('readerTitle').textContent=currentUrdu?data[i].ur:data[i].en;document.getElementById('storyText').textContent=currentUrdu?data[i].u:data[i].e;document.getElementById('reader').style.display='block';}
+function closeReader(){document.getElementById('reader').style.display='none';speechSynthesis.cancel();}
+function speakStory(i){selected=i;let msg=new SpeechSynthesisUtterance(currentUrdu?data[i].u:data[i].e);msg.lang=currentUrdu?'ur-PK':'en-US';speechSynthesis.cancel();speechSynthesis.speak(msg);}
+document.getElementById('readAloud').onclick=()=>speakStory(selected);document.getElementById('stopBtn').onclick=()=>speechSynthesis.cancel();document.getElementById('langBtn').onclick=()=>{currentUrdu=!currentUrdu;render();};render();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+</body></html>
