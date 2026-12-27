@@ -1,4 +1,4 @@
-Sw.js
+
 const CACHE_NAME = "lumiko-v1";
 const FILES_TO_CACHE = ["./", "./index.html", "./manifest.webmanifest"];
 
