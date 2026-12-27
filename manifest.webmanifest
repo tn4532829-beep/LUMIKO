@@ -1,2 +1,12 @@
-manifest.webmanifest
-sw.js
+{
+  "name": "LUMIKO",
+  "short_name": "LUMIKO",
+  "description": "Kids Stories & Cartoons by Luminous Studio",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff9f1",
+  "theme_color": "#7657d5",
+  "orientation": "portrait",
+  "icons": []
+}
