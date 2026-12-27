@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "LUMIKO – Kids Stories & Cartoons",
+  "short_name": "LUMIKO",
+  "description": "A magical bilingual Urdu and English story world for children.",
+  "lang": "ur",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff9f1",
+  "theme_color": "#7657d5"
+}
